@@ -265,6 +265,19 @@ def select_llm_provider() -> tuple[str, str | None]:
         exit(1)
 
     provider, url = choice
+
+    if provider == "ollama":
+        custom_url = questionary.text(
+            "Ollama base URL (leave blank for default):",
+            default=url or "http://localhost:11434/v1",
+        ).ask()
+        if custom_url is None:
+            console.print("\n[red]No URL provided. Exiting...[/red]")
+            exit(1)
+        custom_url = custom_url.strip()
+        if custom_url:
+            url = custom_url
+
     return provider, url
 
 
